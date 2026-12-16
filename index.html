@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pompe à Chaleur – Économisez jusqu'à 70% | Devis Gratuit</title>
+<style>
+  :root {
+    --navy: #0a2540;
+    --blue: #1e40af;
+    --blue-light: #3b82f6;
+    --cyan: #06b6d4;
+    --cyan-light: #22d3ee;
+    --orange: #f97316;
+    --orange-dark: #ea580c;
+    --bg: #f8fafc;
+    --white: #ffffff;
+    --text: #0f172a;
+    --text-light: #64748b;
+    --border: #e2e8f0;
+    --success: #10b981;
+    --error: #ef4444;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ============ HEADER ============ */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 800; font-size: 20px; color: var(--navy);
+  }
+  .logo-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .header-phone {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 700; color: var(--navy); font-size: 15px;
+  }
+  @media (max-width: 600px) { .header-phone span { display: none; } }
+
+  /* ============ HERO ============ */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, #0e7490 100%);
+    color: white;
+    padding: 80px 24px 100px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -50%; right: -10%;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(6,182,212,0.35), transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: -30%; left: -5%;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(249,115,22,0.25), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px;
+    align-items: center; position: relative; z-index: 1;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800; line-height: 1.15;
+    margin-bottom: 20px; letter-spacing: -0.02em;
+  }
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, var(--cyan-light), #fff);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p.subtitle {
+    font-size: 19px; opacity: 0.92; margin-bottom: 32px;
+    max-width: 540px;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+    color: white; text-decoration: none;
+    padding: 18px 36px; border-radius: 50px;
+    font-weight: 700; font-size: 17px;
+    box-shadow: 0 10px 30px rgba(249,115,22,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(249,115,22,0.5); }
+  .hero-cta .arrow { font-size: 20px; }
+
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 16px; padding: 22px;
+    text-align: center;
+  }
+  .stat-value {
+    font-size: 32px; font-weight: 800; color: var(--cyan-light);
+    line-height: 1.1;
+  }
+  .stat-label { font-size: 13px; opacity: 0.85; margin-top: 6px; }
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero { padding: 60px 20px 70px; }
+  }
+
+  /* ============ SECTIONS ============ */
+  section { padding: 80px 24px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-title {
+    text-align: center; font-size: clamp(26px, 4vw, 38px);
+    font-weight: 800; margin-bottom: 12px; color: var(--navy);
+    letter-spacing: -0.02em;
+  }
+  .section-sub {
+    text-align: center; color: var(--text-light);
+    font-size: 17px; margin-bottom: 50px; max-width: 620px;
+    margin-left: auto; margin-right: auto;
+  }
+
+  /* ============ BENEFITS ============ */
+  .benefits-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .benefit-card {
+    background: white; border-radius: 18px; padding: 28px;
+    border: 1px solid var(--border);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .benefit-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(10,37,64,0.1);
+    border-color: var(--cyan-light);
+  }
+  .benefit-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: linear-gradient(135deg, #ecfeff, #cffafe);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; margin-bottom: 18px;
+  }
+  .benefit-card h3 {
+    font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--navy);
+  }
+  .benefit-card p { font-size: 15px; color: var(--text-light); }
+  @media (max-width: 900px) { .benefits-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .benefits-grid { grid-template-columns: 1fr; } }
+
+  /* ============ HOW IT WORKS ============ */
+  .how-section { background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%); }
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    position: relative;
+  }
+  .how-card {
+    background: white; border-radius: 18px; padding: 32px 24px;
+    text-align: center; border: 1px solid var(--border);
+    position: relative;
+  }
+  .how-num {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    color: white; font-weight: 800; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 18px;
+  }
+  .how-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--navy); }
+  .how-card p { font-size: 15px; color: var(--text-light); }
+  @media (max-width: 800px) { .steps-grid { grid-template-columns: 1fr; } }
+
+  /* ============ FORM SECTION ============ */
+  .form-section {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    padding: 80px 24px;
+  }
+  .form-wrapper {
+    max-width: 640px; margin: 0 auto;
+    background: white; border-radius: 24px;
+    box-shadow: 0 25px 70px rgba(10,37,64,0.15);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .form-header {
+    padding: 28px 32px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .form-header h2 {
+    font-size: 24px; font-weight: 800; color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .form-header p { font-size: 14px; color: var(--text-light); }
+  .progress-info {
+    display: flex; justify-content: space-between;
+    align-items: center; margin-top: 18px;
+    font-size: 13px; font-weight: 600; color: var(--text-light);
+  }
+  .progress-bar {
+    height: 8px; background: #e2e8f0; border-radius: 8px;
+    margin-top: 10px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; width: 16.66%;
+    background: linear-gradient(90deg, var(--cyan), var(--blue));
+    border-radius: 8px;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .form-body { padding: 32px; }
+
+  .step {
+    display: none;
+    animation: slideIn 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .step.active { display: block; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .step-title {
+    font-size: 19px; font-weight: 700; color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .step-hint {
+    font-size: 14px; color: var(--text-light); margin-bottom: 22px;
+  }
+
+  /* Option cards (radio) */
+  .options-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  }
+  .options-grid.single { grid-template-columns: 1fr; }
+  .option-card {
+    border: 2px solid var(--border); border-radius: 14px;
+    padding: 20px 16px; cursor: pointer;
+    transition: all 0.2s; text-align: center;
+    background: white;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 8px;
+  }
+  .option-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(6,182,212,0.15);
+  }
+  .option-card.selected {
+    border-color: var(--cyan);
+    background: linear-gradient(135deg, #ecfeff, #cffafe);
+    box-shadow: 0 8px 20px rgba(6,182,212,0.22);
+  }
+  .option-icon { font-size: 30px; line-height: 1; }
+  .option-label { font-size: 15px; font-weight: 600; color: var(--navy); }
+  .option-desc { font-size: 12px; color: var(--text-light); }
+
+  /* Text inputs */
+  .field { margin-bottom: 18px; }
+  .field label {
+    display: block; font-size: 14px; font-weight: 600;
+    color: var(--navy); margin-bottom: 6px;
+  }
+  .field input {
+    width: 100%; padding: 14px 16px;
+    border: 2px solid var(--border); border-radius: 12px;
+    font-size: 16px; font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: white;
+  }
+  .field input:focus {
+    outline: none; border-color: var(--cyan);
+    box-shadow: 0 0 0 4px rgba(6,182,212,0.12);
+  }
+  .field input::placeholder { color: #94a3b8; }
+
+  .error-msg {
+    color: var(--error); font-size: 13px; margin-top: 6px;
+    display: none;
+  }
+  .error-msg.show { display: block; }
+
+  /* Navigation */
+  .form-nav {
+    display: flex; justify-content: space-between;
+    align-items: center; gap: 12px; margin-top: 28px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 8px; padding: 14px 28px; border-radius: 12px;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    border: none; font-family: inherit;
+    transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-secondary {
+    background: white; color: var(--text-light);
+    border: 2px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--cyan); color: var(--navy); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+    color: white; box-shadow: 0 8px 20px rgba(249,115,22,0.35);
+    margin-left: auto;
+  }
+  .btn-primary:hover { box-shadow: 0 12px 28px rgba(249,115,22,0.45); }
+  .btn-primary:disabled {
+    opacity: 0.6; cursor: not-allowed; box-shadow: none;
+  }
+  .btn-full { width: 100%; }
+
+  /* Success screen */
+  .success-screen {
+    display: none; text-align: center; padding: 40px 20px;
+  }
+  .success-screen.show { display: block; }
+  .success-icon {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px; margin: 0 auto 20px;
+  }
+  .success-screen h3 {
+    font-size: 24px; font-weight: 800; color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .success-screen p { color: var(--text-light); font-size: 15px; }
+
+  @media (max-width: 600px) {
+    .form-body { padding: 24px 20px; }
+    .form-header { padding: 24px 20px 18px; }
+    .options-grid { grid-template-columns: 1fr; }
+    .form-nav { flex-direction: column-reverse; }
+    .btn { width: 100%; }
+  }
+
+  /* ============ TESTIMONIALS ============ */
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .testimonial {
+    background: white; border-radius: 18px; padding: 28px;
+    border: 1px solid var(--border);
+  }
+  .stars { color: #fbbf24; font-size: 18px; margin-bottom: 12px; }
+  .testimonial p {
+    font-size: 15px; color: var(--text); line-height: 1.7;
+    margin-bottom: 16px; font-style: italic;
+  }
+  .testimonial-author {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .author-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    color: white; font-weight: 700; font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .author-name { font-weight: 700; font-size: 14px; color: var(--navy); }
+  .author-city { font-size: 13px; color: var(--text-light); }
+  @media (max-width: 800px) { .testimonials-grid { grid-template-columns: 1fr; } }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.75);
+    padding: 40px 24px; text-align: center; font-size: 14px;
+  }
+  footer .footer-logo { color: white; font-weight: 700; margin-bottom: 12px; }
+  footer a { color: var(--cyan-light); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">🔥</div>
+    <span>PAC Solutions</span>
+  </div>
+  <div class="header-phone">
+    📞 <span>01 23 45 67 89</span>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Passez à la Pompe à Chaleur et <span class="highlight">économisez jusqu'à 70%</span> sur vos factures</h1>
+      <p class="subtitle">
+        Installation certifiée RGE, aides de l'État jusqu'à 12 000€.
+        Recevez votre devis gratuit et personnalisé en moins de 2 minutes.
+      </p>
+      <a href="#form-section" class="hero-cta">
+        Obtenir mon devis gratuit <span class="arrow">→</span>
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-value">-70%</div>
+        <div class="stat-label">sur votre facture de chauffage</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">12 000€</div>
+        <div class="stat-label">d'aides de l'État cumulables</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">48h</div>
+        <div class="stat-label">pour recevoir votre devis</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">5 ans</div>
+        <div class="stat-label">de garantie pièces & main d'œuvre</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BENEFITS ============ -->
+<section>
+  <div class="container">
+    <h2 class="section-title">Pourquoi installer une pompe à chaleur ?</h2>
+    <p class="section-sub">
+      La solution la plus économique et écologique pour chauffer votre logement en 2025.
+    </p>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">💰</div>
+        <h3>Économies massives</h3>
+        <p>Jusqu'à 70% de réduction sur votre facture de chauffage dès la première année.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🎁</div>
+        <h3>Aides de l'État</h3>
+        <p>Cumulez MaPrimeRénov', les CEE et la TVA réduite jusqu'à 12 000€ d'aides.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🏡</div>
+        <h3>Confort optimal</h3>
+        <p>Chauffage uniforme, silencieux et précis dans chaque pièce de votre maison.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🌱</div>
+        <h3>Écologique</h3>
+        <p>Jusqu'à 4 fois moins d'émissions de CO₂ qu'une chaudière fioul ou gaz.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">⚡</div>
+        <h3>Installation rapide</h3>
+        <p>Pose réalisée en 1 à 2 jours par nos techniciens certifiés RGE.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🛡️</div>
+        <h3>Garantie 5 ans</h3>
+        <p>Pièces et main d'œuvre couvertes. SAV réactif sous 48h partout en France.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="how-section">
+  <div class="container">
+    <h2 class="section-title">Comment ça marche ?</h2>
+    <p class="section-sub">3 étapes simples pour profiter de votre pompe à chaleur.</p>
+    <div class="steps-grid">
+      <div class="how-card">
+        <div class="how-num">1</div>
+        <h3>Répondez au questionnaire</h3>
+        <p>2 minutes suffisent pour nous décrire votre logement et votre projet.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">2</div>
+        <h3>Recevez votre devis</h3>
+        <p>Un conseiller vous contacte sous 48h avec une offre personnalisée et les aides disponibles.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">3</div>
+        <h3>Installation par nos experts</h3>
+        <p>Nos techniciens RGE installent votre PAC en 1 à 2 jours, sans aucun désagrément.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORM SECTION ============ -->
+<section class="form-section" id="form-section">
+  <div class="form-wrapper">
+    <div class="form-header">
+      <h2>Recevez votre devis gratuit 🎯</h2>
+      <p>Répondez à quelques questions, c'est rapide et sans engagement.</p>
+      <div class="progress-info">
+        <span id="step-counter">Étape 1 / 6</span>
+        <span>⏱️ ~2 minutes</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width: 16.66%"></div>
+      </div>
+    </div>
+
+    <div class="form-body" id="form-body">
+
+      <!-- STEP 1 -->
+      <div class="step active" id="step-1">
+        <div class="step-title">Vous êtes…</div>
+        <div class="step-hint">Sélectionnez votre situation.</div>
+        <div class="options-grid">
+          <div class="option-card" onclick="selectOption(this, 'proprietaire', 'Propriétaire')">
+            <input type="radio" name="proprietaire" value="Propriétaire" hidden>
+            <div class="option-icon">🏠</div>
+            <div class="option-label">Propriétaire</div>
+            <div class="option-desc">J'habite mon logement</div>
+          </div>
+          <div class="option-card" onclick="selectOption(this, 'proprietaire', 'Locataire')">
+            <input type="radio" name="proprietaire" value="Locataire" hidden>
+            <div class="option-icon">🔑</div>
+            <div class="option-label">Locataire</div>
+            <div class="option-desc">Je loue mon logement</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step" id="step-2">
+        <div class="step-title">Type de logement</div>
+        <div class="step-hint">Dans quel type de logement vivez-vous ?</div>
+        <div class="options-grid">
+          <div class="option-card" onclick="selectOption(this, 'type_logement', 'Maison')">
+            <input type="radio" name="type_logement" value="Maison" hidden>
+            <div class="option-icon">🏡</div>
+            <div class="option-label">Maison</div>
+          </div>
+          <div class="option-card" onclick="selectOption(this, 'type_logement', 'Appartement')">
+            <input type="radio" name="type_logement" value="Appartement" hidden>
+            <div class="option-icon">🏢</div>
+            <div class="option-label">Appartement</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step" id="step-3">
+        <div class="step-title">Surface du logement</div>
+        <div class="step-hint">Quelle est la surface approximative à chauffer ?</div>
+        <div class="options-grid">
+          <div class="option-card" onclick="selectOption(this, 'surface', 'Moins de 80 m²')">
+            <input type="radio" name="surface" value="Moins de 80 m²" hidden>
+            <div class="option-icon">📐</div>
+            <div class="option-label">- de 80 m²</div>
+          </div>
+          <div class="option-card" onclick="selectOption(this, 'surface', '80 à 120 m²')">
+            <input type="radio" name="surface" value="80 à 120 m²" hidden>
+            <div class="option-icon">📏</div>
+            <div class="option-label">80 – 120 m²</div>
+          </div>
+          <div class="option-card" onclick="selectOption(this, 'surface', '120 à 180 m²')">
+            <input type="radio" name="surface" value="120 à 180 m²" hidden>
+            <div class="option-icon">📊</div>
+            <div class="option-label">120 – 180 m²</div>
+          </div>
+          <div class="option-card" onclick="selectOption(this, 'surface', 'Plus de 180 m²')">
+            <input type="radio" name="surface" value="Plus de 180 m²" hidden>
+            <div class="option-icon">🏰</div>
+            <div class="option-label">+ de 180 m²</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step" id="step-4">
+        <div class="step-title">Chauffage actuel</div>
+        <div class="step-hint">Quel est votre système de chauffage actuel ?</div>
+        <div class="options-grid">
+          <div class="option-card" onclick="selectOption(this, 'chauffage', 'Fioul')">
+            <input type="radio" name="chauffage" value="Fioul" hidden>
+            <div class="option-icon">🛢️</div>
+            <div class="option-label">Fioul</div>
+          </div>
+          <div class="option-card" onclick="selectOption(this, 'chauffage', 'Gaz')">
+            <input type="radio" name="chauffage" value="Gaz" hidden>
+            <div class="option-icon">🔥</div>
+            <div class="option-label">Gaz</div>
+          </div>
+          <div class="option-card" onclick="selectOption(this, 'chauffage', 'Électrique')">
+            <input type="radio" name="chauffage" value="Électrique" hidden>
+            <div class="option-icon">⚡</div>
+            <div class="option-label">Électrique</div>
+          </div>
+          <div class="option-card" onclick="selectOption(this, 'chauffage', 'Bois')">
+            <input type="radio" name="chauffage" value="Bois" hidden>
+            <div class="option-icon">🪵</div>
+            <div class="option-label">Bois / Granulés</div>
+          </div>
+          <div class="option-card" onclick="selectOption(this, 'chauffage', 'Autre')">
+            <input type="radio" name="chauffage" value="Autre" hidden>
+            <div class="option-icon">❓</div>
+            <div class="option-label">Autre</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="step" id="step-5">
+        <div class="step-title">Code postal</div>
+        <div class="step-hint">Pour vous proposer un installateur proche de chez vous.</div>
+        <div class="field">
+          <label for="code_postal">Code postal *</label>
+          <input type="text" id="code_postal" placeholder="Ex : 75001" maxlength="5" inputmode="numeric" autocomplete="postal-code">
+          <div class="error-msg" id="error-cp">Veuillez entrer un code postal valide (5 chiffres).</div>
+        </div>
+      </div>
+
+      <!-- STEP 6 -->
+      <div class="step" id="step-6">
+        <div class="step-title">Vos coordonnées</div>
+        <div class="step-hint">Pour recevoir votre devis personnalisé gratuit.</div>
+        <div class="field">
+          <label for="nom">Nom et prénom *</label>
+          <input type="text" id="nom" placeholder="Jean Dupont" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="email">Email *</label>
+          <input type="email" id="email" placeholder="jean.dupont@email.com" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="telephone">Téléphone *</label>
+          <input type="tel" id="telephone" placeholder="06 12 34 56 78" autocomplete="tel">
+          <div class="error-msg" id="error-contact">Veuillez vérifier vos coordonnées.</div>
+        </div>
+      </div>
+
+      <!-- Success -->
+      <div class="success-screen" id="success-screen">
+        <div class="success-icon">✅</div>
+        <h3>Merci pour votre demande !</h3>
+        <p>Un conseiller vous contactera sous 48h avec votre devis personnalisé et les aides disponibles pour votre logement.</p>
+      </div>
+
+    </div>
+
+    <!-- Navigation -->
+    <div class="form-nav" id="form-nav" style="padding: 0 32px 32px;">
+      <button type="button" class="btn btn-secondary" id="back-btn" onclick="prevStep()" style="display:none;">
+        ← Retour
+      </button>
+      <button type="button" class="btn btn-primary" id="next-btn" onclick="handleNext()" style="display:none;">
+        Suivant →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section>
+  <div class="container">
+    <h2 class="section-title">Ils nous font confiance</h2>
+    <p class="section-sub">Des milliers de foyers équipés partout en France.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>"Facture de chauffage divisée par 3. Installation super propre et rapide. Je recommande à 100% !"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MD</div>
+          <div>
+            <div class="author-name">Marie D.</div>
+            <div class="author-city">Lyon (69)</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>"Très bon accompagnement pour les aides. On a touché 9 500€ et la PAC est installée depuis 6 mois. Que du bonheur."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JP</div>
+          <div>
+            <div class="author-name">Jean-Pierre L.</div>
+            <div class="author-city">Nantes (44)</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>"Équipe sérieuse et ponctuelle. Le devis était clair, aucune surprise. La maison est bien plus chaude qu'avant."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SM</div>
+          <div>
+            <div class="author-name">Sophie M.</div>
+            <div class="author-city">Bordeaux (33)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-logo">🔥 PAC Solutions</div>
+  <p>Spécialiste de la pompe à chaleur en France · Certifié RGE QualiPAC</p>
+  <p style="margin-top: 8px;">© 2025 PAC Solutions — Tous droits réservés</p>
+</footer>
+
+<!-- ============ SCRIPT ============ -->
+<script>
+  // ⚠️ REMPLACEZ PAR L'URL DE VOTRE WEB APP APPS SCRIPT
+  const SCRIPT_URL = 'PASTE_YOUR_APPS_SCRIPT_URL_HERE';
+
+  const TOTAL_STEPS = 6;
+  let currentStep = 1;
+  let leadData = {};
+  let isSubmitting = false;
+
+  function showStep(n) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    const stepEl = document.getElementById('step-' + n);
+    if (stepEl) stepEl.classList.add('active');
+
+    currentStep = n;
+    document.getElementById('step-counter').textContent = `Étape ${n} / ${TOTAL_STEPS}`;
+    document.getElementById('progress-fill').style.width = (n / TOTAL_STEPS * 100) + '%';
+
+    // Back button
+    document.getElementById('back-btn').style.display = n > 1 ? 'inline-flex' : 'none';
+
+    // Next button
+    const nextBtn = document.getElementById('next-btn');
+    if (n === 5) {
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = 'Suivant →';
+    } else if (n === 6) {
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = 'Recevoir mon devis gratuit 🎯';
+    } else {
+      nextBtn.style.display = 'none';
+    }
+
+    // Focus first input on manual steps
+    if (n === 5) setTimeout(() => document.getElementById('code_postal').focus(), 100);
+    if (n === 6) setTimeout(() => document.getElementById('nom').focus(), 100);
+  }
+
+  function selectOption(card, field, value) {
+    const parent = card.parentElement;
+    parent.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    card.querySelector('input').checked = true;
+    leadData[field] = value;
+
+    // Auto-advance for steps 1-4
+    if (currentStep < 5) {
+      setTimeout(() => {
+        if (currentStep < TOTAL_STEPS) showStep(currentStep + 1);
+      }, 320);
+    }
+  }
+
+  function prevStep() {
+    if (currentStep > 1) showStep(currentStep - 1);
+  }
+
+  function handleNext() {
+    if (isSubmitting) return;
+
+    if (currentStep === 5) {
+      const cp = document.getElementById('code_postal').value.trim();
+      const errEl = document.getElementById('error-cp');
+      if (!/^\d{5}$/.test(cp)) {
+        errEl.classList.add('show');
+        document.getElementById('code_postal').focus();
+        return;
+      }
+      errEl.classList.remove('show');
+      leadData.code_postal = cp;
+      showStep(6);
+    } else if (currentStep === 6) {
+      submitForm();
+    }
+  }
+
+  async function submitForm() {
+    const nom = document.getElementById('nom').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const tel = document.getElementById('telephone').value.trim();
+    const errEl = document.getElementById('error-contact');
+
+    // Validate
+    if (nom.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^(\+33|0)[1-9](\s?\d{2}){4}$/.test(tel.replace(/[\s.-]/g, ''))) {
+      errEl.classList.add('show');
+      if (nom.length < 2) document.getElementById('nom').focus();
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) document.getElementById('email').focus();
+      else document.getElementById('telephone').focus();
+      return;
+    }
+    errEl.classList.remove('show');
+
+    leadData.nom = nom;
+    leadData.email = email;
+    leadData.telephone = tel;
+
+    isSubmitting = true;
+    const nextBtn = document.getElementById('next-btn');
+    nextBtn.disabled = true;
+    nextBtn.textContent = 'Envoi en cours…';
+
+    try {
+      const body = new URLSearchParams();
+      Object.keys(leadData).forEach(k => body.append(k, leadData[k]));
+
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString()
+      });
+
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error || 'Erreur serveur');
+
+      // Success
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+      document.getElementById('form-nav').style.display = 'none';
+      document.getElementById('success-screen').classList.add('show');
+      document.getElementById('step-counter').textContent = '✓ Terminé';
+      document.getElementById('progress-fill').style.width = '100%';
+
+    } catch (err) {
+      console.error(err);
+      isSubmitting = false;
+      nextBtn.disabled = false;
+      nextBtn.textContent = 'Réessayer';
+      errEl.textContent = 'Une erreur est survenue. Merci de réessayer.';
+      errEl.classList.add('show');
+    }
+  }
+
+  // Allow Enter key on step 5 and 6
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && (currentStep === 5 || currentStep === 6)) {
+      e.preventDefault();
+      handleNext();
+    }
+  });
+
+  // Init
+  showStep(1);
+</script>
+
+</body>
+</html>
